@@ -18,15 +18,19 @@ api.interceptors.response.use(
   (res) => res,
   (err) => {
     const msg = err.response?.data?.message;
+
     if (err.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       window.location.href = '/login';
-    } else if (err.response?.status === 403) {
+    } 
+    else if (err.response?.status === 403) {
       toast.error(msg || 'Access denied.');
-    } else if (err.response?.status >= 500) {
+    } 
+    else if (err.response?.status >= 500) {
       toast.error('Server error. Please try again.');
     }
+
     return Promise.reject(err);
   }
 );
@@ -45,17 +49,23 @@ export const authAPI = {
 
 /* ── Student ──────────────────────────────────── */
 export const studentAPI = {
-  getProfile:    ()       => api.get('/students/profile'),
-  updateProfile: (data)   => api.put('/students/profile', data),
-  getDashboard:  ()       => api.get('/students/dashboard'),
-  getEligibleJobs: ()     => api.get('/students/eligible-jobs'),
-  getApplications: ()     => api.get('/students/applications'),
-  applyForJob:   (jobId)  => api.post(`/students/apply/${jobId}`),
-  withdrawJob:   (jobId)  => api.put(`/students/withdraw/${jobId}`),
-  uploadResume:  (formData) =>
-    api.post('/students/upload-resume', formData, {
+  getProfile:       ()       => api.get('/student/profile'),
+  updateProfile:    (data)   => api.put('/student/profile', data),
+  getDashboard:     ()       => api.get('/student/dashboard'),
+  getEligibleJobs:  ()       => api.get('/student/eligible-jobs'),
+  getApplications:  ()       => api.get('/student/applications'),
+  applyForJob:      (jobId)  => api.post(`/student/apply/${jobId}`),
+  withdrawJob:      (jobId)  => api.put(`/student/withdraw/${jobId}`),
+  uploadResume:     (formData) =>
+    api.post('/student/upload-resume', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     }),
+};
+
+/* ── Chat (NEW) ───────────────────────────────── */
+export const chatAPI = {
+  sendMessage: (message) =>
+    api.post('/student/chat', { message }),
 };
 
 /* ── Company ──────────────────────────────────── */

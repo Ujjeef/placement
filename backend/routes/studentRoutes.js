@@ -25,6 +25,8 @@ router.post('/upload-resume', upload.single('resume'), handleMulterError, upload
 // Dashboard
 router.get('/dashboard', getDashboard);
 
+
+
 // Job routes - require verification
 router.get('/eligible-jobs', checkStudentVerified, getEligibleJobs);
 router.get('/applications', checkStudentVerified, getApplications);
@@ -32,5 +34,17 @@ router.get('/applications', checkStudentVerified, getApplications);
 // Application routes - require verification and not placed check
 router.post('/apply/:jobId', checkStudentVerified, checkNotPlaced, applyForJob);
 router.put('/withdraw/:jobId', checkStudentVerified, withdrawApplication);
+//chat routes
+
+router.post('/chat', async (req, res) => {
+  const { message } = req.body;
+
+  console.log("📩 Chat message:", message);
+
+  // ✅ TEMP RESPONSE (test first)
+  res.json({
+      reply: "You said: " + message
+  });
+});
 
 module.exports = router;

@@ -40,7 +40,7 @@ app.use('/uploads', express.static('uploads'));
 
 // Routes
 app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/students', require('./routes/studentRoutes'));
+app.use('/api/student', require('./routes/studentRoutes'));
 app.use('/api/companies', require('./routes/companyRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/auth', require('./routes/auth'));
@@ -86,7 +86,9 @@ app.use((req, res) => {
     message: 'Route not found'
   });
 });
-
+app.get('/test', (req, res) => {
+  res.send("Working");
+});
 // Start server
 const PORT = process.env.PORT || 5000;
 

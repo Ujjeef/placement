@@ -1,3 +1,4 @@
+require('dotenv').config();
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const User = require('../models/User'); // optional
@@ -43,5 +44,6 @@ passport.deserializeUser(async (id, done) => {
         done(err, null);
     }
 });
+console.log("CLIENT:", process.env.GOOGLE_CLIENT_ID);
 
 module.exports = passport;

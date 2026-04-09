@@ -14,6 +14,10 @@ import StudentJobs       from './pages/student/Jobs';
 import StudentApplications from './pages/student/Applications';
 import StudentProfile    from './pages/student/Profile';
 
+//chatbot pages
+//frontend/src/pages/student/Chatpage.js
+import ChatPage from './pages/student/Chatpage';
+
 // Company pages
 import CompanyDashboard  from './pages/company/Dashboard';
 import { CompanyJobs, JobApplicants } from './pages/company/Jobs';
@@ -62,6 +66,7 @@ function AppRoutes() {
       <Route path="/student/jobs"         element={<ProtectedRoute roles={['student']}><StudentJobs /></ProtectedRoute>} />
       <Route path="/student/applications" element={<ProtectedRoute roles={['student']}><StudentApplications /></ProtectedRoute>} />
       <Route path="/student/profile"      element={<ProtectedRoute roles={['student']}><StudentProfile /></ProtectedRoute>} />
+      <Route path="/student/chat" element={<ChatPage />} />
 
       {/* Company */}
       <Route path="/company/dashboard"            element={<ProtectedRoute roles={['company']}><CompanyDashboard /></ProtectedRoute>} />

@@ -127,7 +127,9 @@ export default function Login() {
 
           <div className="auth-divider" style={{ marginTop: 24 }}>or</div>
           <div style={{ marginTop: "16px", textAlign: "center" }}>
+          
             <button
+            
             style={{
               padding: "10px 20px",
               backgroundColor: "#4285F4",
@@ -141,7 +143,7 @@ export default function Login() {
                 window.open("http://localhost:5000/auth/google", "_self");
               }}
               >
-                Continue with Google
+                 Continue with Google
               </button>
             </div>
 

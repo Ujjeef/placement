@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import toast from 'react-hot-toast';
+import { MessageCircle } from 'lucide-react'; // ADD THIS
 
 /* ─── Sidebar ──────────────────────────────────────── */
 const studentNav = [
@@ -14,6 +15,7 @@ const studentNav = [
   { to: '/student/jobs',         icon: Briefcase,       label: 'Browse Jobs'   },
   { to: '/student/applications', icon: FileText,        label: 'Applications'  },
   { to: '/student/profile',      icon: User,            label: 'My Profile'    },
+  { to: '/student/chat',         icon: MessageCircle,   label: 'Chatbot'       },
 ];
 
 const companyNav = [
