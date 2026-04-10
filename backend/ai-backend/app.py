@@ -3,6 +3,8 @@
     Answer questions clearly, accurately, and step-by-step.
     Provide examples where needed.
     Keep explanations structured and professional."""
+from pypdf import PdfReader
+import io
 import certifi
 import os
 from dotenv import load_dotenv
@@ -13,6 +15,7 @@ from datetime import datetime,timezone
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from fastapi import File, UploadFile, Form
 #basemodel is used to maintain the structure in asking the questions to the llm by the user
 
 
@@ -25,6 +28,7 @@ groq_apikey = os.getenv("GROQ_APIKEY")
 mongodb_uri = os.getenv("MONGODB_URI")
 #setup of the fastapi
 app=FastAPI()
+
 class ChatRequest(BaseModel):
     user_id:str
     question:str
@@ -48,7 +52,7 @@ db = client["chat"]
 collection = db["users"]
 
 # Initialize the language model
-llm = ChatGroq(api_key=groq_apikey, model="llama3-8b-8192")
+llm = ChatGroq(api_key=groq_apikey, model="llama-3.1-8b-instant")
 
 prompt = ChatPromptTemplate.from_messages([
     ("system", """You are ACADBOT — an elite AI assistant specialized in helping B.Tech Computer Science students excel academically and secure top tech jobs.
@@ -181,28 +185,50 @@ def get_history(userid):
 def home():
     return {"message":"welcome to the chatbot created using genAI"}
 @app.post("/chat")
-def chat(request:ChatRequest):
-    history=get_history(request.user_id)
+async def chat(
+    user_id: str = Form(...),
+    question: str = Form(""),
+    file: UploadFile = File(None)
+):
+    history = get_history(user_id)
+     # ✅ HANDLE PDF
+    if file is not None:
+        try:
+            pdf_bytes = await file.read()
+            reader = PdfReader(io.BytesIO(pdf_bytes))
+            
+            text = ""
+            for page in reader.pages:
+                text += page.extract_text() or ""
+
+            if text.strip():
+                question = f"Summarize this PDF:\n{text[:4000]}"
+            else:
+                question = "The uploaded PDF has no readable text."
+
+        except Exception as e:
+            print("PDF ERROR:", e)
+            question = "Error reading the PDF file."
         
-    response=chain.invoke({"history":history,"question":request.question})
+    response=chain.invoke({"history":history,"question":question})
     
     
     #stroing the querys into the database
+    collection.insert_one({
+    "user_id": user_id,
+    "role": "user",
+    "message": question,
+    "timestamp": datetime.now(timezone.utc)
+    })
 
     collection.insert_one({
-        "userid":request.user_id,
-        "role":"user",
-        "message":request.question,
-        "timestamp":datetime.now(timezone.utc)
-    
-    })
-    collection.insert_one({
-        "userid":request.user_id,
-        "role":"assistant",                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
-        "message":response.content,
-        "timestamp":datetime.now(timezone.utc)
-    
-    })
+    "user_id": user_id,
+    "role": "assistant",
+    "message": response.content,
+    "timestamp": datetime.now(timezone.utc)
+   })
+
+   
     return {"response":response.content}
     
 
