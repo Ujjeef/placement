@@ -52,3 +52,16 @@ coverage/
 
 # Misc
 *.pem
+# Python
+backend/ai-backend/venv/
+backend/ai-backend/__pycache__/
+*.pyc
+
+# Node
+frontend/node_modules/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
