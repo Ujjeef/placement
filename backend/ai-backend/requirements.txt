@@ -1,3 +1,13 @@
+# numpy
+# langchain
+# langchain-groq
+# langchain-core
+# langchain-community
+# langchain-experimental
+# pymongo
+# fastapi
+# uvicorn
+# python-multipart
 numpy
 langchain
 langchain-groq
@@ -8,3 +18,8 @@ pymongo
 fastapi
 uvicorn
 python-multipart
+pypdf
+python-dotenv
+certifi
+youtube-transcript-api
+google-api-python-client

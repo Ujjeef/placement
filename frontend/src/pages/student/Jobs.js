@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { MapPin, IndianRupee, Calendar, Users, Briefcase, Check } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { MapPin, IndianRupee, Calendar, Users, Briefcase, BookOpen } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { DashboardLayout, Loading, EmptyState, StatusBadge } from '../../components/common';
 import { studentAPI } from '../../services/api';
@@ -9,6 +10,7 @@ const categoryLabel = (c) => c?.toLowerCase().replace(' ', '-') || 'regular';
 
 function JobCard({ job, onApply, onWithdraw }) {
   const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
   const isApplied = job.hasApplied;
   const status    = job.applications?.[0]?.status;
   const pkg = job.package ? `${(job.package.min/100000).toFixed(1)}–${(job.package.max/100000).toFixed(1)} LPA` : 'N/A';
@@ -51,7 +53,17 @@ function JobCard({ job, onApply, onWithdraw }) {
 
       <div className="job-card-footer">
         <span className="job-package">{pkg}</span>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+
+          {/* 🎓 Prepare for this Job button — always visible */}
+          <button
+            className="btn btn-sm"
+            onClick={() => navigate(`/student/job-roadmap/${job._id}`)}
+            style={{ background: '#1a2e1a', color: '#4a7c59', border: '1px solid #4a7c59', display: 'flex', alignItems: 'center', gap: 4 }}
+          >
+            <BookOpen size={13} /> Prepare
+          </button>
+
           {isApplied ? (
             <>
               {status && <StatusBadge status={status} />}
@@ -114,8 +126,8 @@ export default function StudentJobs() {
 
   if (loading) return <DashboardLayout title="Browse Jobs"><Loading /></DashboardLayout>;
 
-  const all       = tab === 'eligible' ? (data?.eligibleJobs || []) : (data?.ineligibleJobs || []);
-  const filtered  = all.filter(j =>
+  const all      = tab === 'eligible' ? (data?.eligibleJobs || []) : (data?.ineligibleJobs || []);
+  const filtered = all.filter(j =>
     j.company?.companyName?.toLowerCase().includes(search.toLowerCase()) ||
     j.jobTitle?.toLowerCase().includes(search.toLowerCase())
   );

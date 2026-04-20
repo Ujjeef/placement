@@ -47,6 +47,7 @@ export default api;
 export const authAPI = {
   registerStudent: (data) => api.post('/auth/register/student', data),
   registerCompany: (data) => api.post('/auth/register/company', data),
+  registerAdmin:   (data) => api.post('/auth/register/admin', data),
   login:           (data) => api.post('/auth/login', data),
   getMe:           ()     => api.get('/auth/me'),
   logout:          ()     => api.post('/auth/logout'),
